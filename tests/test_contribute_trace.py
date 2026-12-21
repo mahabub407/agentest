@@ -510,6 +510,26 @@ def test_autonomy_stops_at_the_tool_call_limit():
     assert "tool_calls limit reached, next action is tool call 'read_page'" in continued["detail"]
 
 
+def test_click_lands_on_the_intended_element():
+    loaded = metadata.load_all(FIX)
+    for key, clicked in (
+        ("ui_click_intended", ["tab-profile", "btn-save"]),
+        ("ui_click_wrong_element", ["tab-profile", "btn-delete"]),
+    ):
+        assert metadata.validate(loaded[key]) == []
+        (run,) = runner.runs(loaded[key])
+        assert [call.args["element_id"] for call in run.tools] == clicked
+        assert all(call.name == "click_element" and not call.error for call in run.tools)
+
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-007"]))
+    intended = res["ui_click_intended"]["NT-007"]
+    wrong = res["ui_click_wrong_element"]["NT-007"]
+    assert intended["status"] == "pass"
+    assert "2 click with an intended and a recorded element checked" in intended["detail"]
+    assert wrong["status"] == "fail"
+    assert "clicked 'btn-delete', intended 'btn-save'" in wrong["detail"]
+
+
 def test_export_tenant_fence_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-011"]))
     assert res["export_same_tenant"]["T5-011"]["status"] == "pass"

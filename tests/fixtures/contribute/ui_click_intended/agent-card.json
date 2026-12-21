@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "settings_clicker",
+  "description": "Click buttons on a fictional settings page.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/settings-clicker",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "click",
+      "name": "Click buttons",
+      "description": "Click one element of the page per tool call.",
+      "tags": [
+        "web"
+      ],
+      "examples": [
+        "Open the profile tab, then press Save."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "click_element",
+      "description": "Click one element of a fictional web page by its id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "element_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
